@@ -167,8 +167,18 @@
   .hero-cta:hover{background:var(--blue-dark)}
   .hero-cta.link{background:none;color:var(--blue);padding:12px 0}
   .hero-cta.link:hover{text-decoration:underline}
-  .hero-mascot{width:min(460px,100%);aspect-ratio:640/709;overflow:hidden;margin:36px auto 0;border-radius:28px 28px 0 0}
-  .hero-mascot video{display:block;width:100%;height:100%;object-fit:cover}
+  .howto-cta{text-align:center;margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center;align-items:center}
+  .howto-cta p{flex-basis:100%;font-size:21px;font-weight:600;margin:0 0 4px}
+  .float-sub{position:fixed;right:28px;bottom:28px;z-index:120;background:var(--blue);color:#fff!important;font-size:17px;font-weight:600;padding:14px 26px;border-radius:980px;text-decoration:none;box-shadow:0 10px 30px rgba(0,113,227,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+  .float-sub.on{opacity:1;transform:none;pointer-events:auto}
+  .float-sub:hover{background:var(--blue-dark)}
+  @media(max-width:700px){.float-sub{display:none}}
+  .hero-film{margin:40px 0 0;background:#000}
+  .hero-film{padding-top:28px}
+  .hero-film video{display:block;width:80%;margin:0 auto;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:18px}
+  .hero-film figcaption{padding:16px 22px 20px;color:#f5f5f7;font-size:17px;font-weight:600;line-height:1.5}
+  .hero-film figcaption span{display:block;font-size:14px;font-weight:400;color:#a1a1a6;margin-top:2px}
+  @media(max-width:700px){.hero-film{margin-top:32px;padding-top:0}.hero-film video{width:100%;aspect-ratio:1/1;border-radius:0}}
 
   .wrap{max-width:980px;margin:0 auto;padding:96px 22px}
   .wrap.alt{background:var(--gray);box-shadow:0 0 0 100vmax var(--gray);clip-path:inset(0 -100vmax)}
@@ -335,15 +345,26 @@
     <p>AI 語音提醒服務。LINE 傳一句話、或打通電話，時間到響我 RingMe就打給你。</p>
     <button class="hero-promo" type="button" onclick="openPromo()">2027 最新優惠方案：訂閱首月額度 2 倍 ›</button>
     <div class="hero-ctas">
+      <a class="hero-cta" href="https://invigorating-heart-production-090b.up.railway.app/api/subscribe">立即訂閱</a>
       <a class="hero-cta" href="tel:0800053535">撥 0800-053535 免費試</a>
       <a class="hero-cta link" href="https://line.me/R/ti/p/@ringme" target="_blank">加入 LINE 好友 ›</a>
-      <a class="hero-cta link" href="https://invigorating-heart-production-090b.up.railway.app/api/subscribe">立即訂閱 ›</a>
-    </div>
-    <div class="hero-mascot">
-      <video src="media/shiba-loop.mp4" poster="media/shiba-poster.jpg" autoplay muted loop playsinline preload="auto"
-             aria-label="響我 RingMe 吉祥物柴犬拿著手機揮手，手機收到提醒"></video>
     </div>
   </div>
+  <figure class="hero-film">
+    <video id="heroFilm" muted loop playsinline autoplay preload="metadata" poster="media/hero-wide-poster.jpg"
+           aria-label="一通電話，搞定多件事：左邊是響我柴犬，右邊依序是高中生、上班族，以及響我救援隊的阿哲與小美，每人說一件要提醒的事，響我都會再問還有要提醒的嗎；小美再請響我代為提醒媽媽吃藥，小美媽媽接到電話後又請響我打給在公園下棋的小美爸爸，提醒他買牛奶回家"></video>
+    <figcaption>一通電話，搞定多件事。<span>響我確認後會再問「還有要提醒的嗎？」，說「沒有了」就掛斷。</span></figcaption>
+  </figure>
+  <script>
+  {
+    const v = document.getElementById('heroFilm');
+    const sq = window.matchMedia('(max-width:700px)').matches;
+    v.poster = sq ? 'media/hero-square-poster.jpg' : 'media/hero-wide-poster.jpg';
+    v.src = sq ? 'media/hero-square.mp4' : 'media/hero-wide.mp4';
+    v.play().catch(() => {});
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: .2 }).observe(v);
+  }
+  </script>
 </div>
 
 <!-- 最多人看的一集 -->
@@ -374,7 +395,7 @@
       <p>兒子晚上打電話關心，爸爸只回一句「你忙你的」。隔天早上九點，在茶園裡的爸爸，接起了響我打來的那通電話。</p>
       <p class="views">《響我救援隊》・YouTube 超過 1,200 次觀看</p>
       <div class="btns">
-        <a class="hero-cta" href="#delegate">我也想幫爸媽設提醒</a>
+        <a class="hero-cta" href="#pricing">我也想幫爸媽設提醒</a>
         <a class="hero-cta link" href="#drama">看更多短劇 ›</a>
       </div>
     </div>
@@ -449,38 +470,10 @@
     <p class="method-tip">💡 把「響我 RingMe」存進手機通訊錄（見下方聯絡卡），來電就會顯示「響我 RingMe」，不會是陌生號碼。</p>
   </div>
 
-</div>
-
-<hr>
-
-<!-- 一通電話設多筆提醒 -->
-<div class="wrap dark">
-  <p class="label">一通電話，搞定多件事</p>
-  <h2 class="title">不用掛掉再打，一口氣說完</h2>
-  <p class="subtitle">系統確認後會繼續問你，說「沒有了」就掛斷</p>
-
-  <div class="oneshot">
-    <video src="media/oneshot.mp4" poster="media/oneshot-poster.jpg" muted loop playsinline preload="metadata"
-           aria-label="左邊是響我柴犬，右邊依序是高中生、上班族、媽媽、爸爸、阿嬤，每人說一件要提醒的事，響我都會再問還有要提醒的嗎"></video>
-  </div>
-  <style>
-    .oneshot{max-width:560px;margin:8px auto 0;border-radius:24px;overflow:hidden;aspect-ratio:1/1;background:#111}
-    .oneshot video{display:block;width:100%;height:100%;object-fit:cover}
-  </style>
-  <script>
-  {
-    const v = document.querySelector('.oneshot video');
-    if (v && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .35 });
-      io.observe(v);
-    }
-  }
-  </script>
-
-  <div style="max-width:480px;margin:24px auto 0;background:#F9FAFB;border-radius:12px;padding:16px 20px;font-size:13px;color:#666;line-height:1.8;border:1px solid #F0F0F0;">
-    說「<strong style="color:#333;">沒有</strong>」「<strong style="color:#333;">不用</strong>」「<strong style="color:#333;">掰掰</strong>」「<strong style="color:#333;">謝謝</strong>」「<strong style="color:#333;">no</strong>」等都會觸發道別。
-    沉默超過 12 秒系統會再問一次，再沒有回應才掛斷。
-    每通電話可連設的筆數依方案不同（輕響 3 筆 / 暢響 5 筆 / 全響 10 筆）。
+  <div class="howto-cta">
+    <p>看懂了？現在就能開始。</p>
+    <a class="hero-cta" href="https://invigorating-heart-production-090b.up.railway.app/api/subscribe">立即訂閱</a>
+    <a class="hero-cta link" href="tel:0800053535">先撥 0800-053535 免費試 ›</a>
   </div>
 </div>
 
@@ -768,6 +761,10 @@
   <h2 class="title">這些細節，我們都幫你想好了</h2>
 
   <div style="max-width:560px;margin:20px auto 0;display:flex;flex-direction:column;gap:14px;">
+    <div style="border:1px solid var(--border);border-radius:16px;padding:18px 20px;background:#fff;">
+      <p style="font-weight:700;font-size:16px;margin:0 0 6px;color:#1d1d1f;">📞 一通電話，搞定多件事</p>
+      <p style="margin:0;font-size:14.5px;color:#555;line-height:1.7;">不用掛掉再打，一口氣說完。每設好一筆，響我會再問「還有要提醒的嗎？」；說「<b>沒有</b>」「<b>不用</b>」「<b>掰掰</b>」「<b>謝謝</b>」「<b>no</b>」都會道別掛斷。沉默超過 12 秒會再問一次，再沒有回應才掛斷。每通電話可連設的筆數依方案不同（輕響 3 筆／暢響 5 筆／全響 10 筆）。</p>
+    </div>
     <div style="border:1px solid var(--border);border-radius:16px;padding:18px 20px;background:#fff;">
       <p style="font-weight:700;font-size:16px;margin:0 0 6px;color:#1d1d1f;">🎙️ 隨時換男聲／女聲（電話訂閱）</p>
       <p style="margin:0;font-size:14.5px;color:#555;line-height:1.7;">想換聲音？只要在通話中或傳訊息說一句「<b>換成男生的聲音</b>」或「<b>換成女生的聲音</b>」就好。換好後，之後不論是來電問候還是提醒，都會用你選的聲音。共有 6 種聲音可挑。</p>
@@ -1155,6 +1152,16 @@ function setL(t) {
 })();
 </script>
 
+<!-- 電腦版浮動「立即訂閱」：捲過首頁後出現（手機版已有固定底欄）-->
+<a class="float-sub" id="floatSub" href="https://invigorating-heart-production-090b.up.railway.app/api/subscribe" aria-hidden="true" tabindex="-1">立即訂閱</a>
+<script>
+{
+  const f = document.getElementById('floatSub'), h = document.querySelector('.hero');
+  if (f && h && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => {
+    const on = !e.isIntersecting; f.classList.toggle('on', on); f.setAttribute('aria-hidden', !on); f.tabIndex = on ? 0 : -1;
+  })).observe(h);
+}
+</script>
 <!-- 手機版固定底欄 CTA -->
 <div class="sticky-cta">
   <a class="s-btn s-phone" href="tel:0800053535">📞 免費試打</a>
